@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import type { Article } from "@/lib/convert/types";
 
 import { ExportPanel, type PromptChoice } from "./export-panel";
@@ -9,9 +11,10 @@ type Props = {
   custom: string;
   onPromptChange: (p: PromptChoice) => void;
   onCustomChange: (t: string) => void;
+  actions?: ReactNode;
 };
 
-export function ResultView({ article, ...panel }: Props) {
+export function ResultView({ article, actions, ...panel }: Props) {
   const initial = (article.site || article.domain).trim().charAt(0).toUpperCase();
   return (
     <article className="flex flex-col gap-5 pt-2">
@@ -48,6 +51,7 @@ export function ResultView({ article, ...panel }: Props) {
         >
           {article.url}
         </a>
+        {actions && <div className="flex flex-wrap items-center gap-2 pt-1">{actions}</div>}
       </header>
       <div className="grid items-start gap-8 min-[861px]:grid-cols-[minmax(0,1fr)_288px]">
         <MarkdownView markdown={article.markdown} className="max-w-[68ch] min-w-0" />
