@@ -4,4 +4,5 @@
 
 - [ui-composition](ui-composition.md) — Read when choosing UI components, page composition, visual tokens, or custom interface boundaries.
 - [dependency-versions](dependency-versions.md) — Read when upgrading dependencies, pinning versions, or wondering why TypeScript stays on 6.x.
+- [url-to-markdown-service](url-to-markdown-service.md) — Read when changing URL fetching, defuddle conversion, error handling, internal-address blocking, LLM handoff, or what the service stores.
 - [skill-installation](skill-installation.md) — Read when installing, updating, or editing project skills, or wondering why `.claude/skills` holds copies instead of symlinks.
