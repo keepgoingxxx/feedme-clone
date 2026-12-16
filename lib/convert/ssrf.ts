@@ -42,8 +42,8 @@ function embeddedIPv4(g: number[], i: number): number[] {
 
 function isBlockedIPv6(ip: string): boolean {
   const g = expandIPv6(ip);
-  if (g.every((x) => x === 0)) return true; // ::
-  if (g.slice(0, 7).every((x) => x === 0) && g[7] === 1) return true; // ::1
+  // ::/96은 "::", "::1", IPv4 호환 주소(::7f00:1)를 모두 포함한다.
+  if (g.slice(0, 6).every((x) => x === 0)) return true;
   if ((g[0] & 0xfe00) === 0xfc00) return true; // fc00::/7
   if ((g[0] & 0xffc0) === 0xfe80) return true; // fe80::/10
   if ((g[0] & 0xff00) === 0xff00) return true; // ff00::/8

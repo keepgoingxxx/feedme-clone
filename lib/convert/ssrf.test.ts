@@ -22,6 +22,8 @@ test.each([
   "::ffff:127.0.0.1",
   "::ffff:10.0.0.1",
   "::ffff:7f00:1",
+  "::7f00:1",
+  "::127.0.0.1",
 ])("%s 는 내부 주소로 차단한다", (ip) => {
   expect(isBlockedAddress(ip)).toBe(true);
 });

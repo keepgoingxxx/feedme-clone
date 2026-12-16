@@ -24,7 +24,7 @@ export function ResultView({ article, ...panel }: Props) {
             {initial}
           </span>
           <span>{article.site || article.domain}</span>
-          {article.author && (
+          {article.author && article.author !== article.site && article.author !== article.domain && (
             <>
               <span className="size-[3px] rounded-full bg-current opacity-60" />
               <span data-testid="author">{article.author}</span>
