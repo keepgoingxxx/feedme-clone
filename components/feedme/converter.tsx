@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { SaveButton } from "@/components/saved/save-button";
 import { Badge } from "@/components/ui/badge";
 import type { ConvertErrorCode } from "@/lib/convert/errors";
 import { invalidMessage } from "@/lib/convert/messages";
@@ -22,7 +23,7 @@ type Phase =
   | { name: "error"; code: ConvertErrorCode; status?: number }
   | { name: "result"; article: Article };
 
-export function Converter() {
+export function Converter({ signedIn = false }: { signedIn?: boolean }) {
   const [url, setUrl] = useState("");
   const [invalid, setInvalid] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>({ name: "idle" });
@@ -142,6 +143,7 @@ export function Converter() {
         {phase.name === "result" && (
           <ResultView
             article={phase.article}
+            actions={<SaveButton article={phase.article} signedIn={signedIn} />}
             prompt={prompt}
             custom={custom}
             onPromptChange={(p) => {

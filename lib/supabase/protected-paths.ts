@@ -1,1 +1,1 @@
-export const PROTECTED_PATH_PREFIXES = ["/settings"];
+export const PROTECTED_PATH_PREFIXES = ["/settings", "/saved"];
